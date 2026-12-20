@@ -1,0 +1,94 @@
+:root {
+  --fondo: #0f172a;
+  --columna: #1e293b;
+  --tarjeta: #334155;
+  --borde: #475569;
+  --texto: #f1f5f9;
+  --suave: #94a3b8;
+  --acento: #38bdf8;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--texto);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--fondo); min-height: 100vh; }
+a { color: var(--acento); }
+button { font: inherit; cursor: pointer; }
+
+.app { width: min(1200px, 94%); margin: 0 auto; padding: 2.5rem 0; display: grid; gap: 1.5rem; }
+
+/* ===== Cabecera ===== */
+.cabecera { display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem; flex-wrap: wrap; }
+.cabecera p { color: var(--suave); }
+.progreso { min-width: 220px; display: grid; gap: 0.4rem; font-size: 0.9rem; color: var(--suave); }
+.progreso__barra { height: 8px; background: var(--columna); border-radius: 999px; overflow: hidden; }
+.progreso__barra div { height: 100%; background: linear-gradient(90deg, var(--acento), #10b981); transition: width 0.4s; }
+
+/* ===== Barra: nueva tarjeta + filtros ===== */
+.barra { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.nueva { display: flex; gap: 0.5rem; flex: 1; min-width: 280px; }
+.nueva input, .nueva select {
+  padding: 0.7rem 0.9rem;
+  background: var(--columna);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  color: var(--texto);
+  font: inherit;
+}
+.nueva input { flex: 1; }
+.nueva button { padding: 0.7rem 1.2rem; background: var(--acento); color: #0f172a; border: none; border-radius: 10px; font-weight: 600; }
+.filtro { display: flex; gap: 0.4rem; flex-wrap: wrap; align-items: center; }
+.filtro button {
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--color, var(--borde));
+  background: transparent;
+  color: var(--texto);
+  font-size: 0.85rem;
+}
+.filtro button.activo { background: var(--color, var(--acento)); color: #0f172a; font-weight: 600; }
+
+/* ===== Tablero ===== */
+.tablero { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; align-items: start; }
+.columna {
+  background: var(--columna);
+  border: 2px dashed transparent;
+  border-radius: 14px;
+  padding: 1rem;
+  min-height: 320px;
+  display: grid;
+  gap: 0.8rem;
+  align-content: start;
+  transition: border-color 0.15s, background 0.15s;
+}
+.columna--encima { border-color: var(--acento); background: #1e3a5f; }
+.columna__cabecera { display: flex; justify-content: space-between; align-items: center; }
+.columna__cabecera h2 { font-size: 1rem; }
+.contador { background: var(--tarjeta); padding: 0.1rem 0.6rem; border-radius: 999px; font-size: 0.85rem; color: var(--suave); }
+.columna__lista { list-style: none; display: grid; gap: 0.6rem; }
+.columna__vacia { color: var(--suave); text-align: center; padding: 1.5rem 0; font-size: 0.9rem; border: 1px dashed var(--borde); border-radius: 10px; }
+
+.tarjeta {
+  background: var(--tarjeta);
+  border-radius: 10px;
+  padding: 0.8rem;
+  display: grid;
+  gap: 0.5rem;
+  cursor: grab;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.tarjeta:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgb(0 0 0 / 0.3); }
+.tarjeta:active { cursor: grabbing; }
+.etiqueta { justify-self: start; font-size: 0.72rem; font-weight: 600; padding: 0.15rem 0.55rem; border-radius: 6px; color: white; }
+.tarjeta__acciones { display: flex; gap: 0.3rem; justify-content: flex-end; }
+.tarjeta__acciones button { background: var(--columna); border: none; color: var(--texto); border-radius: 6px; padding: 0.2rem 0.55rem; }
+.tarjeta__acciones button:disabled { opacity: 0.3; cursor: default; }
+.tarjeta__acciones .eliminar { margin-left: auto; }
+.limpiar { background: none; border: 1px solid var(--borde); color: var(--suave); border-radius: 8px; padding: 0.4rem; font-size: 0.85rem; }
+
+footer { text-align: center; color: var(--suave); font-size: 0.9rem; margin-top: 1rem; }
+
+@media (max-width: 800px) {
+  .tablero { grid-template-columns: 1fr; }
+  .columna { min-height: auto; }
+}
